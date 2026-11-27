@@ -1,0 +1,39 @@
+name: PyTest & SQL AI QE Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest-sql-ai-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run 7-Day PyTest Suite
+        run: python3 -m pytest --junitxml=artifacts/junit-pytest.xml
+
+      - name: Execute AI Test Practice CI Release Gate
+        run: python3 day-7-pytest-ci-gate/gate.py
+
+      - name: Upload JUnit & Gate Report Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-sql-ai-gate-artifacts
+          path: |
+            artifacts/junit-*.xml
+            gate-report.json

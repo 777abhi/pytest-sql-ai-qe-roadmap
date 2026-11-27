@@ -1,0 +1,16 @@
+{
+  "name": "pytest-sql-ai-qe-roadmap",
+  "version": "1.0.0",
+  "description": "7-Day Hands-On Lab: Python, PyTest & SQL Foundations for AI Quality Engineering (Offline PyTest + SQLite3)",
+  "scripts": {
+    "test": "python3 -m pytest",
+    "test:day1": "python3 -m pytest day-1-pytest-architecture",
+    "test:day2": "python3 -m pytest day-2-golden-datasets",
+    "test:day3": "python3 -m pytest day-3-sql-data-curation",
+    "test:day4": "python3 -m pytest day-4-ai-rest-streaming-api",
+    "test:day5": "python3 -m pytest day-5-probabilistic-defect-evidence",
+    "test:day6": "python3 -m pytest day-6-hybrid-regression",
+    "test:day7": "python3 -m pytest day-7-pytest-ci-gate",
+    "gate": "python3 day-7-pytest-ci-gate/gate.py"
+  }
+}

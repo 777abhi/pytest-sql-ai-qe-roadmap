@@ -1,0 +1,44 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+    displayName: "Use Python 3.12"
+
+  - script: |
+      python3 -m pip install --upgrade pip
+      pip install -r requirements.txt
+    displayName: "Install PyTest dependencies"
+
+  - script: |
+      python3 -m pytest --junitxml=artifacts/junit-pytest.xml
+    displayName: "Run 7-Day AI QE PyTest Suite"
+
+  - script: |
+      python3 day-7-pytest-ci-gate/gate.py
+    displayName: "Run AI Test Practice Release Gate"
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: "JUnit"
+      testResultsFiles: "artifacts/junit-*.xml"
+      testRunTitle: "PyTest & SQL AI QE Suite"
+
+  - task: PublishBuildArtifacts@1
+    condition: succeededOrFailed()
+    inputs:
+      PathtoPublish: "gate-report.json"
+      ArtifactName: "ai-qe-gate-report"
